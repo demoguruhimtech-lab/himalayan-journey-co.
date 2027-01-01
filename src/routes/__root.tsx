@@ -81,20 +81,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Explore North India Travels | Shimla Cab Services & Himachal Tour Packages" },
+      { name: "description", content: "Explore North India Travels offers customized Himachal Pradesh tour packages, Spiti Valley trips, Shimla and Manali cab services, hotel bookings and memorable mountain travel experiences." },
+      { name: "author", content: "Explore North India Travels" },
+      { property: "og:title", content: "Explore North India Travels | Himalayan Journeys" },
+      { property: "og:description", content: "Discover customized Himalayan journeys, mountain cab services and unforgettable North India travel experiences from Shoghi, Shimla." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -112,6 +115,27 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "TravelAgency",
+          name: "Explore North India Travels",
+          alternateName: "एक्सप्लोर नॉर्थ इंडिया ट्रेवल्स",
+          description: "Customized Himachal Pradesh tour packages, Himalayan cab services, hotel bookings and pilgrimage journeys.",
+          telephone: "+918219906343",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Housing Board Colony, Shoghi",
+            addressLocality: "Shimla",
+            addressRegion: "Himachal Pradesh",
+            postalCode: "171219",
+            addressCountry: "IN",
+          },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "5.0",
+            reviewCount: "30",
+          },
+        }) }} />
         <Scripts />
       </body>
     </html>
